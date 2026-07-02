@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1f2937" />
+  <title>Quoridor</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Quoridor</h1>
+    <p id="status" class="status">Kies hieronder hoe je wilt spelen.</p>
+  </header>
+
+  <!-- Lobby -->
+  <section id="lobby" class="lobby">
+    <div class="setup">
+      <div class="opt">
+        <span class="opt-label">Bord</span>
+        <div class="seg" id="seg-size">
+          <button data-size="7">7×7</button>
+          <button data-size="9" class="on">9×9</button>
+          <button data-size="11">11×11</button>
+        </div>
+      </div>
+      <div class="opt">
+        <span class="opt-label">Spelers</span>
+        <div class="seg" id="seg-players">
+          <button data-players="2" class="on">2</button>
+          <button data-players="4">4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lobby-row">
+      <button id="btn-host" class="primary">Nieuw online spel</button>
+      <button id="btn-local">Zelfde apparaat</button>
+    </div>
+    <div class="lobby-row join-row">
+      <input id="join-code" type="text" inputmode="text" autocomplete="off"
+             placeholder="Spelcode" maxlength="4" />
+      <button id="btn-join">Meedoen</button>
+    </div>
+    <p class="hint">Bord en aantal spelers kiest de host. Doe je mee? Vul alleen de code in.</p>
+
+    <div id="code-box" class="code-box hidden">
+      <span class="code-label">Deel deze code met je tegenstanders:</span>
+      <span id="my-code" class="code"></span>
+    </div>
+    <button id="btn-rules" class="ghost">Spelregels</button>
+  </section>
+
+  <!-- Speelscherm -->
+  <main id="game" class="game hidden">
+    <div id="scoreboard" class="scoreboard"></div>
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+      <div id="emoji-pop" class="emoji-pop hidden"></div>
+    </div>
+
+    <div class="emoji-bar" id="emoji-bar"></div>
+
+    <div class="controls">
+      <button id="btn-mode-move" class="mode active">Zetten</button>
+      <button id="btn-mode-wall" class="mode">🧱 Muur</button>
+      <button id="btn-orient" class="orient">Richting: horizontaal</button>
+    </div>
+    <div class="controls">
+      <button id="btn-newgame" class="ghost hidden">Opnieuw</button>
+      <button id="btn-exit" class="ghost hidden">← Terug naar menu</button>
+    </div>
+  </main>
+
+  <!-- Bevestiging bij afsluiten -->
+  <div id="confirm-exit" class="modal hidden">
+    <div class="modal-card">
+      <h2>Terug naar menu?</h2>
+      <p>Het huidige potje gaat verloren.</p>
+      <div class="controls">
+        <button id="btn-exit-yes" class="primary">Ja, afsluiten</button>
+        <button id="btn-exit-no" class="ghost">Nee, verder spelen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regels -->
+  <div id="rules" class="modal hidden">
+    <div class="modal-card">
+      <h2>Spelregels — kort</h2>
+      <ul>
+        <li><b>Doel:</b> bereik als eerste de overkant van het bord.</li>
+        <li><b>Je beurt:</b> óf je pion één vakje verplaatsen (recht, niet schuin), óf een muur plaatsen.</li>
+        <li><b>Springen:</b> staat een tegenstander pal naast je, dan mag je er recht overheen springen. Zit daar een muur of de rand, dan spring je schuin langs hem.</li>
+        <li><b>Muren:</b> 2 vakjes lang, blokkeren de doorgang. Een muur mag <b>nooit</b> iemands laatste weg naar de overkant volledig afsluiten.</li>
+        <li>Je muren zijn op? Dan kun je alleen nog lopen.</li>
+      </ul>
+      <button id="btn-rules-close" class="primary">Begrepen</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

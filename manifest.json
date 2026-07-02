@@ -1,0 +1,13 @@
+{
+  "name": "Quoridor",
+  "short_name": "Quoridor",
+  "description": "Quoridor om online te spelen met z'n tweeën.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111827",
+  "theme_color": "#1f2937",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
